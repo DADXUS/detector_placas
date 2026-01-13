@@ -10,44 +10,15 @@ TARIFA_MINUTO = 0.15
 
 
 @csrf_exempt
+
 def listar_placas(request):
     """GET /api/placas/ - Lista todas las placas registradas"""
     if request.method == 'GET':
-        placas = Registrada.objects.filter(activo=True).values('id', 'placa', 'propietario')
+        placas = Registrada.objects.filter(activo=True).values(
+            'placa', 'propietario'
+        )
         return JsonResponse(list(placas), safe=False)
-    
-    """POST /api/placas/ - Registra una nueva placa"""
-    if request.method == 'POST':
-        try:
-            data = json.loads(request.body)
-            placa = data.get("placa", "").strip().upper()
-            propietario = data.get("propietario", "Sin especificar").strip()
 
-            if not placa:
-                return JsonResponse({"error": "Placa vacía"}, status=400)
-
-            # Verificar si ya existe
-            if Registrada.objects.filter(placa=placa).exists():
-                return JsonResponse({"error": "La placa ya existe"}, status=400)
-
-            # Crear nueva placa
-            nueva_placa = Registrada.objects.create(
-                placa=placa,
-                propietario=propietario,
-                activo=True
-            )
-            
-            print(f"✅ Placa registrada: {placa} - {propietario}")
-            
-            return JsonResponse({
-                "id": nueva_placa.id,
-                "placa": nueva_placa.placa,
-                "propietario": nueva_placa.propietario
-            }, status=201)
-
-        except Exception as e:
-            print(f"❌ Error en listar_placas POST: {e}")
-            return JsonResponse({"error": str(e)}, status=500)
 
 
 @csrf_exempt
