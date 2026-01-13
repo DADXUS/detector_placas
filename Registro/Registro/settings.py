@@ -77,12 +77,13 @@ WSGI_APPLICATION = 'Registro.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
+#mira como esra que usa la base de datos locaaallll
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'control_placas',
         'USER': 'root',
-        'PASSWORD': 'Setiembre2006@',
+        'PASSWORD': '72048052',
         'HOST': 'localhost',
         'PORT': '3306',
     }
